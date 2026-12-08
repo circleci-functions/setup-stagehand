@@ -21,6 +21,7 @@ func TestInstall_DownloadsCachesAndExportsChrome(t *testing.T) {
 	assert.Check(t, cmp.Contains(out, "Chrome for Testing "+version+" downloaded"))
 	path := e.exported(t)["CHROME_PATH"]
 	assert.Check(t, strings.Contains(path, filepath.Join("setup-stagehand", "chrome", version)), path)
+	assert.Check(t, cmp.DeepEqual(e.sandbox.Cache.Outputs(), map[string]any{"chrome-path": path}))
 	got, err := exec(path)
 	assert.NilError(t, err)
 	assert.Check(t, cmp.Contains(got, version))
@@ -58,6 +59,7 @@ func TestInstall_UsesTheJobsChrome(t *testing.T) {
 	assert.NilError(t, err, out)
 	assert.Check(t, cmp.Contains(out, "using the job's Chrome at "+mine))
 	assert.Check(t, cmp.Equal(e.exported(t)["CHROME_PATH"], mine))
+	assert.Check(t, cmp.DeepEqual(e.sandbox.Cache.Outputs(), map[string]any{"chrome-path": mine}))
 	assert.Check(t, cmp.Equal(e.downloads.Load(), int32(0)))
 }
 

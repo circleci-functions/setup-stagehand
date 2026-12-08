@@ -29,7 +29,7 @@ func run(ctx context.Context, client *sdk.Client) error {
 		kong.Name("setup-stagehand"),
 		kong.Description("Install Chrome for Stagehand, and run Stagehand scripts or tests locally or on Browserbase."),
 		kong.UsageOnError(),
-		functionyaml.Embed(),
+		functionyaml.Embed(outputs...),
 	)
 	kCtx.BindTo(ctx, (*context.Context)(nil))
 	kCtx.Bind(client)
