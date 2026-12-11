@@ -30,6 +30,7 @@ func TestRun_GivesTheCommandTheJobsSetup(t *testing.T) {
 	assert.Check(t, cmp.Equal(got["STAGEHAND_MODEL"], "anthropic/claude-sonnet-5-5"))
 	assert.Check(t, cmp.Contains(got["CHROME_PATH"], filepath.Join("setup-stagehand", "chrome", version)))
 	assert.Check(t, got["STAGEHAND_ARTIFACTS_DIR"] != "")
+	assert.Check(t, cmp.DeepEqual(e.sandbox.Cache.Outputs(), map[string]any{"chrome-path": got["CHROME_PATH"]}))
 	assert.Check(t, cmp.Contains(out, "testing https://my-app.example.com"))
 }
 
@@ -63,6 +64,7 @@ func TestRun_OnBrowserbaseInstallsNoChrome(t *testing.T) {
 	got := readVars(t, vars)
 	assert.Check(t, cmp.Equal(got["STAGEHAND_BROWSER"], "browserbase"))
 	assert.Check(t, cmp.Equal(got["CHROME_PATH"], ""))
+	assert.Check(t, cmp.Len(e.sandbox.Cache.Outputs(), 0))
 	assert.Check(t, cmp.Equal(e.downloads.Load(), int32(0)))
 	assert.Check(t, cmp.Contains(out, "running on Browserbase, so not installing Chrome"))
 }

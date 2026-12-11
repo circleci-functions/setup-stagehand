@@ -127,6 +127,21 @@ cached. A failed download or package install is tried twice more, 15 and then 30
 On Linux with no display, `CHROME_PATH` points at a small wrapper that runs Chrome headless, so a
 script that launches Chrome with a window still works.
 
+## Outputs
+
+| Output | Type | Set by | Holds |
+|---|---|---|---|
+| `chrome-path` | string | `install`, and `run` unless it runs on Browserbase | The Chrome that Stagehand drives, the same path as `CHROME_PATH` |
+
+Give the step an `id` to read an output in a later step, which reaches steps other than `run`
+as well:
+
+```yaml
+      - stagehand/install:
+          id: chrome
+      - run: echo "Chrome is at ${{ steps.chrome.outputs.chrome-path }}"
+```
+
 ## Platforms
 
 Linux (amd64, arm64), macOS and Windows. `with-deps` covers Debian and Ubuntu; on other Linux

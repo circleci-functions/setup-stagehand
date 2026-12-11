@@ -35,9 +35,10 @@ func (c *installCmd) Run(ctx context.Context, client *sdk.Client) error {
 	err = bashenv.ExportEnvVars(map[string]string{"CHROME_PATH": path})
 	if errors.Is(err, bashenv.ErrNoBashEnv) {
 		fmt.Fprintf(os.Stderr, "setup-stagehand: not in a job, so not exporting CHROME_PATH=%s\n", path)
-		return nil
+	} else if err != nil {
+		return err
 	}
-	return err
+	return setOutputs(ctx, client, path)
 }
 
 // installChrome finds or installs the Chrome to hand Stagehand, and returns

@@ -59,6 +59,9 @@ func (c *runCmd) Run(ctx context.Context, client *sdk.Client) error {
 			return err
 		}
 		env = append(env, "CHROME_PATH="+path)
+		if err := setOutputs(ctx, client, path); err != nil {
+			return err
+		}
 	} else {
 		fmt.Fprintln(os.Stderr, "setup-stagehand: running on Browserbase, so not installing Chrome")
 	}
