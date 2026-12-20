@@ -17,11 +17,11 @@ parameters:
 executors:
   go:
     docker:
-      - image: cimg/go:1.26
+      - image: cimg/go:1.27
   # The acceptance tests need Node.js.
   go-browsers:
     docker:
-      - image: cimg/go:1.26-browsers
+      - image: cimg/go:1.27-browsers
   # The Linux smoke job runs the packaged binary on an image with Node.js and
   # nothing else: no Go, no Chrome and none of Chrome's system libraries, so
   # setup-stagehand has to bring them all.
